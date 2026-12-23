@@ -3,13 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sam · Desarrollador de videojuegos</title>
+  <title>samuelmiralpeix</title> <!-- NUEVO -->
+  <!-- NUEVO: icono de pestaña y fuente de respaldo para equipos sin Helvetica -->
+  <link rel="icon" href="assets/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;700&display=swap" rel="stylesheet">
   <style>
-    :root { --fondo:#12141a; --tarjeta:#1c1f29; --texto:#eceef2; --suave:#9ca3b4; --acento:#ffb347; }
+    :root { --fondo:#021093; --tarjeta:rgba(255,255,255,.08); --texto:#fff; --suave:#d5d9f5; --acento:#fff; } /* CAMBIADO: colores del logo */
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,sans-serif; background:var(--fondo); color:var(--texto); line-height:1.6; }
-    main { max-width:860px; margin:0 auto; padding:64px 20px; }
-    h1 { font-size:2.4rem; margin:0; }
+    main { max-width:860px; margin:0 auto; padding:136px 20px 64px; } /* CAMBIADO: hueco para el logo */
+    h1 { font-family:"Helvetica Neue",Inter,Arial,sans-serif; font-size:clamp(2rem,9vw,4rem); margin:0; } /* CAMBIADO */
+    h1 .nombre { font-weight:700; }    /* NUEVO */
+    h1 .apellido { font-weight:100; }  /* NUEVO */
+    .home { display:inline-block; position:absolute; top:16px; left:16px; } /* NUEVO */
+    .home img { display:block; width:96px; height:96px; }                   /* NUEVO */
     h2 { margin-top:56px; color:var(--acento); }
     p { color:var(--suave); }
     .proyectos { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
@@ -19,10 +26,13 @@
   </style>
 </head>
 <body>
+  <!-- NUEVO: logo / botón home -->
+  <a class="home" href="./" aria-label="Inicio"><img src="assets/logo.png" alt="Logo"></a>
+
   <main>
     <!-- CAMBIA: tu presentación -->
     <header>
-      <h1>Sam</h1>
+      <h1><span class="nombre">samuel</span><span class="apellido">miralpeix</span></h1> <!-- CAMBIADO -->
       <p>Desarrollador independiente de videojuegos · Unity y C#</p>
     </header>
 
