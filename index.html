@@ -6,11 +6,11 @@
   <title>Sam Miralpeix - Design Portfolio</title> <!-- CAMBIADO -->
   <!-- NUEVO: icono de pestaña y fuente de respaldo para equipos sin Helvetica -->
   <link rel="icon" href="assets/logo.png">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;400;700&display=swap" rel="stylesheet">
   <style>
     :root { --fondo:#021093; --tarjeta:rgba(255,255,255,.08); --texto:#fff; --suave:#d5d9f5; --acento:#fff; } /* CAMBIADO: colores del logo */
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,sans-serif; background:var(--fondo); color:var(--texto); line-height:1.6; }
+    body { margin:0; font-family:"Helvetica Neue",Inter,Arial,sans-serif; /* CAMBIADO */ background:var(--fondo); color:var(--texto); line-height:1.6; }
     main { max-width:860px; margin:0 auto; padding:110px 20px 50vh; } /* CAMBIADO: hueco para la barra */
     h1 { font-family:"Helvetica Neue",Inter,Arial,sans-serif; font-size:clamp(1.5rem,5vw,2.4rem); line-height:1.2; margin:0; } /* CAMBIADO */
     h1 .nombre { font-weight:700; }    /* NUEVO */
@@ -32,12 +32,29 @@
     article { background:var(--tarjeta); padding:20px; border-radius:12px; }
     article h3 { margin:0; }
     a { color:var(--acento); }
-    @media (max-width:700px) { .seccion { scroll-margin-top:175px; } main { padding-top:180px; } } /* NUEVO: móvil */
+      /* NUEVO: banner principal */
+    .banner { margin-top:88px; min-height:460px; display:flex; align-items:center; padding:48px 24px;
+      background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)), url("assets/banner.jpg") center/cover; }
+    .banner-contenido { display:flex; align-items:center; gap:40px; width:100%; max-width:1000px; margin:0 auto; text-align:left; }
+    .banner img { width:220px; height:220px; flex-shrink:0; border-radius:50%; object-fit:cover; box-shadow:0 6px 18px rgba(0,0,0,.45); } /* CAMBIADO: sin borde, con sombra */
+    .banner-nombre { font-family:"Helvetica Neue",Inter,Arial,sans-serif; font-size:clamp(2.2rem,7vw,5rem); line-height:1.1; margin:0; }
+    .banner-nombre span:first-child { font-weight:700; }
+    .banner-nombre span:last-child { font-weight:100; }
+    .banner p { color:#fff; margin:12px 0 0; }
+    .banner .profesion { font-size:1.5rem; font-weight:700; }
+    main { padding-top:40px; }
+    .seccion { scroll-margin-top:100px; }
+    @media (max-width:700px) {
+      .banner { margin-top:167px; }
+      .banner-contenido { flex-direction:column; align-items:flex-start; gap:24px; }
+      .banner img { width:150px; height:150px; }
+      .seccion { scroll-margin-top:175px; }
+    }
   </style>
 </head>
 <body>
   <header class="barra">
-    <a class="home" href="#projects" aria-label="Home"><img src="assets/logo.png" alt="Logo"></a>
+    <a class="home" href="#top" aria-label="Home"><img src="assets/logo.png" alt="Logo"></a>
     <h1><span class="nombre">samuel</span><span class="apellido">miralpeix</span></h1>
     <nav> <!-- CAMBIADO -->
       <a href="#projects">Projects</a>
@@ -46,6 +63,18 @@
       <a href="#contact">Contact</a>
     </nav>
   </header>
+
+  <!-- NUEVO: banner principal -->
+  <div class="banner">
+    <div class="banner-contenido">
+      <img src="assets/profile.jpg" alt="Portrait of Samuel Miralpeix">
+      <div>
+        <p class="banner-nombre"><span>samuel</span><span>miralpeix</span></p>
+        <p class="profesion">Gameplay &amp; Level Designer</p>
+        <p>I design how games play and the spaces they take place in.</p>
+      </div>
+    </div>
+  </div>
 
   <main>
     <section class="seccion" id="projects">
@@ -65,7 +94,7 @@
 
     <section class="seccion" id="about">
       <h2>About me</h2>
-      <p>Independent game developer · Unity and C#</p>
+      <p>Game designer focused on gameplay and level design · Unity and C#</p>
     </section>
 
     <!-- NUEVO -->
