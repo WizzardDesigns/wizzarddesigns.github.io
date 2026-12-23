@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sam · Desarrollador de videojuegos</title>
+  <style>
+    :root { --fondo:#12141a; --tarjeta:#1c1f29; --texto:#eceef2; --suave:#9ca3b4; --acento:#ffb347; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,sans-serif; background:var(--fondo); color:var(--texto); line-height:1.6; }
+    main { max-width:860px; margin:0 auto; padding:64px 20px; }
+    h1 { font-size:2.4rem; margin:0; }
+    h2 { margin-top:56px; color:var(--acento); }
+    p { color:var(--suave); }
+    .proyectos { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+    article { background:var(--tarjeta); padding:20px; border-radius:12px; }
+    article h3 { margin:0; }
+    a { color:var(--acento); }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- CAMBIA: tu presentación -->
+    <header>
+      <h1>Sam</h1>
+      <p>Desarrollador independiente de videojuegos · Unity y C#</p>
+    </header>
+
+    <section>
+      <h2>Proyectos</h2>
+      <div class="proyectos">
+        <!-- CAMBIA: copia un bloque <article> por cada juego -->
+        <article>
+          <h3>Nombre del juego 1</h3>
+          <p>Descripción corta: género, idea principal y estado.</p>
+        </article>
+        <article>
+          <h3>Nombre del juego 2</h3>
+          <p>Descripción corta: género, idea principal y estado.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Contacto</h2>
+      <!-- CAMBIA: tu correo (será visible públicamente) -->
+      <p><a href="mailto:tucorreo@ejemplo.com">tucorreo@ejemplo.com</a></p>
+    </section>
+  </main>
+</body>
+</html>
