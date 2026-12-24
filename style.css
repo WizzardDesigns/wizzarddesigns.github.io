@@ -94,3 +94,22 @@
     .pagina main { padding-top:130px; }
     .pagina .seccion h2 { white-space:nowrap; } /* CAMBIADO: título en una línea */
     .portada { aspect-ratio:16/9; width:100%; object-fit:cover; display:grid; place-items:center; background:var(--tarjeta); border-radius:12px; }
+    .barra h1 a { color:inherit; text-decoration:none; } /* NUEVO: nombre como botón */
+
+    /* NUEVO: portada a pantalla completa, texto centrado en vertical */
+    .banner { width:auto; margin:88px 0 0; min-height:calc(100vh - 88px); min-height:calc(100svh - 88px); padding:24px 16px; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+    .titular { position:relative; }
+    .banner .nombre-grande { font-size:min(11.8vw,24vh); }  /* CAMBIA para agrandar o reducir */
+    .banner .oficio { font-size:min(8.17vw,16.6vh); }       /* mantener en proporción */
+    .reticula.arriba { top:-110px; width:min(640px,90vw); }
+    .reticula.centro { top:calc(100% - 40px); }
+    @media (max-width:700px) {
+      .banner { margin-top:113px; min-height:calc(100vh - 113px); min-height:calc(100svh - 113px); }
+      .banner .nombre-grande { font-size:13.2vw; }
+      .banner .oficio { font-size:8.7vw; }
+      .reticula.arriba { top:-90px; }
+      .reticula.centro { top:calc(100% - 10px); }
+    }
+
+    /* NUEVO: retícula de la esquina superior derecha */
+    .reticula.esquina { top:-2px; width:min(620px,75vw); }
