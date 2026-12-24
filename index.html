@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;400;700&display=swap" rel="stylesheet">
   <style>
-    :root { --fondo:#021093; --tarjeta:rgba(255,255,255,.08); --texto:#fff; --suave:#d5d9f5; --acento:#fff; } /* CAMBIADO: colores del logo */
+    :root { --fondo:#8d7a3b; --tarjeta:rgba(60,48,8,.22); --texto:#fff6e6; --suave:#fff6e6; --acento:#fff6e6; --amarillo:#f4c432; --rojo:#fb4545; --rosa:#ffdcef; } /* CAMBIADO: colores del dossier */
     * { box-sizing:border-box; }
     body { margin:0; font-family:"Helvetica Neue",Inter,Arial,sans-serif; /* CAMBIADO */ background:var(--fondo); color:var(--texto); line-height:1.6; }
     main { max-width:860px; margin:0 auto; padding:110px 20px 50vh; } /* CAMBIADO: hueco para la barra */
@@ -36,8 +36,8 @@
     .banner { margin-top:88px; padding:56px 16px 0; }
     .banner p { margin:0; }
     .banner .nombre-grande, .banner .oficio { font-weight:700; letter-spacing:-.06em; line-height:.9; white-space:nowrap; }
-    .banner .nombre-grande { font-size:13vw; color:#fff; text-align:left; }
-    .banner .oficio { font-size:9vw; color:#f7c9dc; text-align:right; margin-top:-.12em; padding-right:.06em; } /* rosa pálido */
+    .banner .nombre-grande { font-size:13vw; color:var(--amarillo); text-align:left; }
+    .banner .oficio { font-size:9vw; color:var(--rosa); text-align:right; margin-top:-.12em; padding-right:.06em; } /* rosa pálido */
     .banner .fino { font-weight:100; }
     .banner .frase { margin-top:24px; text-align:right; }
     main { padding-top:40px; }
@@ -48,20 +48,23 @@
     }
     /* NUEVO: textura de papel */
     body { overflow-x:clip; }
-    body::after { content:""; position:fixed; inset:0; z-index:20; pointer-events:none; opacity:.22; mix-blend-mode:overlay; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    body::after { content:""; position:fixed; inset:0; z-index:20; pointer-events:none; opacity:.4; mix-blend-mode:overlay; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
     /* NUEVO: títulos de sección tipo cartel */
     .seccion { position:relative; }
-    .seccion h2 { padding-bottom:24px; font-size:clamp(2.2rem,9.3vw,7rem); line-height:.95; letter-spacing:-.06em; color:var(--texto); margin:0 0 8px; white-space:nowrap; }
+    .seccion h2 { padding-bottom:24px; font-size:clamp(2.2rem,9.3vw,7rem); line-height:.95; letter-spacing:-.06em; color:var(--amarillo); margin:0 0 8px; white-space:nowrap; }
     .seccion h2 span { font-weight:100; }
 
     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 
-    .codigo { display:block; width:236px; height:40px; fill:#fff; margin-top:64px; opacity:.7; }
+    .codigo { display:block; width:236px; height:40px; fill:var(--rosa); margin-top:64px; opacity:.7; }
     /* NUEVO: retículas en perspectiva. CAMBIA opacity para más o menos presencia */
-    .reticula { position:absolute; z-index:-1; pointer-events:none; width:min(900px,100vw); height:auto; fill:none; stroke:#fff; stroke-width:1; opacity:.28; }
+    .reticula { position:absolute; z-index:-1; pointer-events:none; width:min(900px,100vw); height:auto; fill:none; stroke:#f6ef9a; stroke-width:1; opacity:.28; }
     .reticula.izq { left:calc(50% - 50vw); }
     .reticula.der { right:calc(50% - 50vw); }
+    /* NUEVO: barra roja, como la franja del dossier */
+    .barra { background:var(--rojo); color:var(--rosa); }
+    .barra nav a { color:var(--rosa); }
   </style>
 </head>
 <body>
