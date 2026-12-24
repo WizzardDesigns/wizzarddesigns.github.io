@@ -95,3 +95,7 @@
     .pagina .seccion h2 { white-space:nowrap; } /* CAMBIADO: título en una línea */
     .portada { aspect-ratio:16/9; width:100%; object-fit:cover; display:grid; place-items:center; background:var(--tarjeta); border-radius:12px; }
     .barra h1 a { color:inherit; text-decoration:none; } /* NUEVO: nombre como botón */
+
+    /* NUEVO: código de barras entre la portada y about me. CAMBIA height para el grosor */
+    .separador { display:block; width:0; min-width:100%; height:48px; margin-top:28px; fill:var(--rosa); opacity:.7; } /* mismo ancho que el nombre y oficio */
+    @media (max-width:700px) { .separador { height:28px; margin-top:20px; } } /* NUEVO: más bajo en móvil */
