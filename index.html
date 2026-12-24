@@ -67,14 +67,12 @@
     /* NUEVO: barra roja, como la franja del dossier */
     .barra { background:var(--rojo); color:var(--rosa); }
     .barra nav a { color:var(--rosa); }
-    /* NUEVO: banner algo más oscuro y textos pequeños en rosa pálido */
+    /* NUEVO: textos pequeños en rosa pálido */
     .banner { position:relative; padding-bottom:32px; }
-    .banner::before { content:""; position:absolute; z-index:-1; top:0; bottom:0; left:calc(50% - 50vw); right:calc(50% - 50vw); background:rgba(0,0,0,.14); }
-    .banner { isolation:isolate; }
     .galeria div { color:var(--rosa); }
     /* NUEVO: barra roja algo más oscura y con textura de papel */
     .barra { background:#e83d3f; }
-    .barra::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.3; mix-blend-mode:multiply; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .barra::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.6; mix-blend-mode:multiply; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   </style>
 </head>
 <body>
