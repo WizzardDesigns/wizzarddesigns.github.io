@@ -26,7 +26,7 @@
     <section class="seccion">
       <svg class="reticula izq arriba" viewBox="0 0 900 600" aria-hidden="true"><path d="M180 110L300 420M213 105L330 431M250 99L364 442M292 93L400 455M340 86L441 469M396 77L486 485M461 67L537 502M540 55L594 522M634 41L659 544M752 23L734 570M900 0L820 600M180 110L900 0M197 153L886 105M212 194L874 196M227 232L863 275M241 268L854 345M254 302L846 407M267 334L838 463M278 364L832 513M289 393L825 559M300 420L820 600"/></svg>
       <!-- CAMBIA: título. Lo que va dentro de <span> sale en letra fina -->
-      <h2>web<wbr><span>of</span><wbr>judgement</h2>
+      <h2>web<span>of</span>judgement</h2>
       <div class="portada">Cover image</div> <!-- o: <img class="portada" src="assets/web-of-judgement.png" alt=""> -->
       <!-- CAMBIA: textos -->
       <p>Short description: genre, core idea, platform and status.</p>
@@ -37,5 +37,20 @@
       <p><a href="index.html#projects">← Back to projects</a></p>
     </section>
   </main>
+  <!-- NUEVO: reduce el título hasta que quepa en una línea -->
+  <script>
+    const titulo = document.querySelector('.pagina h2');
+    function ajustar() {
+      titulo.style.fontSize = '';
+      if (titulo.scrollWidth > titulo.clientWidth) {
+        const actual = parseFloat(getComputedStyle(titulo).fontSize);
+        titulo.style.fontSize = (actual * titulo.clientWidth / titulo.scrollWidth * 0.98) + 'px';
+      }
+    }
+    ajustar();
+    document.fonts.ready.then(ajustar);
+    addEventListener('load', ajustar);
+    addEventListener('resize', ajustar);
+  </script>
 </body>
 </html>

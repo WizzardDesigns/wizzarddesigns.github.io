@@ -37,5 +37,20 @@
       <p><a href="index.html#projects">← Back to projects</a></p>
     </section>
   </main>
+  <!-- NUEVO: reduce el título hasta que quepa en una línea -->
+  <script>
+    const titulo = document.querySelector('.pagina h2');
+    function ajustar() {
+      titulo.style.fontSize = '';
+      if (titulo.scrollWidth > titulo.clientWidth) {
+        const actual = parseFloat(getComputedStyle(titulo).fontSize);
+        titulo.style.fontSize = (actual * titulo.clientWidth / titulo.scrollWidth * 0.98) + 'px';
+      }
+    }
+    ajustar();
+    document.fonts.ready.then(ajustar);
+    addEventListener('load', ajustar);
+    addEventListener('resize', ajustar);
+  </script>
 </body>
 </html>

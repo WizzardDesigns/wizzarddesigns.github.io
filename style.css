@@ -92,5 +92,5 @@
 
     /* NUEVO: página de cada juego */
     .pagina main { padding-top:130px; }
-    .pagina .seccion h2 { white-space:normal; }
+    .pagina .seccion h2 { white-space:nowrap; } /* CAMBIADO: título en una línea */
     .portada { aspect-ratio:16/9; width:100%; object-fit:cover; display:grid; place-items:center; background:var(--tarjeta); border-radius:12px; }
