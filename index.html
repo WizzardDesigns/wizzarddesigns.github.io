@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;400;700&display=swap" rel="stylesheet">
   <style>
-    :root { --fondo:#021093; --tarjeta:rgba(255,255,255,.08); --texto:#fff; --suave:#d5d9f5; --acento:#fff; --rosa:#f08cc4; } /* CAMBIADO: colores del logo */
+    :root { --fondo:#021093; --tarjeta:rgba(255,255,255,.08); --texto:#fff; --suave:#d5d9f5; --acento:#fff; } /* CAMBIADO: colores del logo */
     * { box-sizing:border-box; }
     body { margin:0; font-family:"Helvetica Neue",Inter,Arial,sans-serif; /* CAMBIADO */ background:var(--fondo); color:var(--texto); line-height:1.6; }
     main { max-width:860px; margin:0 auto; padding:110px 20px 50vh; } /* CAMBIADO: hueco para la barra */
@@ -32,28 +32,18 @@
     article { background:var(--tarjeta); padding:20px; border-radius:12px; }
     article h3 { margin:0; }
     a { color:var(--acento); }
-      /* NUEVO: banner principal */
-    .banner { margin-top:88px; min-height:460px; display:flex; align-items:center; padding:48px 24px;
-      }
-    .banner-contenido { display:flex; align-items:center; gap:64px; width:100%; max-width:1000px; margin:0 auto; text-align:left; }
-    /* NUEVO: retrato tipo cartel */
-    .retrato { position:relative; width:320px; aspect-ratio:4/5; flex-shrink:0; filter:drop-shadow(0 8px 16px rgba(0,0,0,.35)); }
-    .retrato i, .retrato img, .retrato svg { position:absolute; inset:0; width:100%; height:100%; }
-    .retrato .forma1 { background:#f08cc4; clip-path:polygon(0 14%,58% 0,52% 22%,88% 30%,70% 100%,8% 88%); transform:translate(-9%,-2%) rotate(-4deg); }
-    .retrato .forma2 { background:#7da7d9; clip-path:polygon(24% 8%,100% 0,90% 46%,108% 54%,82% 96%,20% 100%); transform:translate(7%,3%); }
-    .retrato img { object-fit:cover; filter:contrast(1.15); clip-path:polygon(8% 9%,66% 3%,70% 11%,96% 7%,88% 90%,52% 86%,47% 97%,4% 92%); }
-    .retrato svg { fill:none; stroke:#fff; stroke-width:1; opacity:.55; overflow:visible; }
-    .banner-nombre { font-family:"Helvetica Neue",Inter,Arial,sans-serif; font-size:clamp(2.2rem,7vw,5rem); line-height:1.1; margin:0; }
-    .banner-nombre span:first-child { font-weight:700; }
-    .banner-nombre span:last-child { font-weight:100; }
-    .banner p { color:#fff; margin:12px 0 0; }
-    .banner .profesion { font-size:1.5rem; font-weight:700; }
+      /* CAMBIADO: banner a todo el ancho, interletrado igual que los títulos de sección */
+    .banner { margin-top:88px; padding:56px 16px 0; }
+    .banner p { margin:0; }
+    .banner .nombre-grande, .banner .oficio { font-weight:700; letter-spacing:-.06em; line-height:.9; white-space:nowrap; }
+    .banner .nombre-grande { font-size:13vw; color:#fff; text-align:left; }
+    .banner .oficio { font-size:9vw; color:#f7c9dc; text-align:right; margin-top:-.12em; padding-right:.06em; } /* rosa pálido */
+    .banner .fino { font-weight:100; }
+    .banner .frase { margin-top:24px; text-align:right; }
     main { padding-top:40px; }
     .seccion { scroll-margin-top:100px; }
     @media (max-width:700px) {
       .banner { margin-top:167px; }
-      .banner-contenido { flex-direction:column; align-items:flex-start; gap:56px; }
-      .retrato { width:230px; margin-left:16px; }
       .seccion { scroll-margin-top:175px; }
     }
     /* NUEVO: textura de papel */
@@ -65,11 +55,7 @@
     .seccion h2 { padding-bottom:24px; font-size:clamp(2.2rem,9.3vw,7rem); line-height:.95; letter-spacing:-.06em; color:var(--texto); margin:0 0 8px; white-space:nowrap; }
     .seccion h2 span { font-weight:100; }
 
-    /* NUEVO: cinta en movimiento */
-    .cinta { overflow:hidden; white-space:nowrap; border-top:5px solid var(--rosa); padding:6px 0; font-size:1.05rem; font-weight:700; letter-spacing:-.02em; opacity:.85; }
-    .cinta div { display:inline-block; animation:correr 30s linear infinite; }
-    @keyframes correr { to { transform:translateX(-50%); } }
-    @media (prefers-reduced-motion:reduce) { .cinta div { animation:none; } html { scroll-behavior:auto; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 
     .codigo { display:block; width:236px; height:40px; fill:#fff; margin-top:64px; opacity:.7; }
     /* NUEVO: retículas en perspectiva. CAMBIA opacity para más o menos presencia */
@@ -90,29 +76,17 @@
     </nav>
   </header>
 
-  <!-- NUEVO: banner principal -->
+  <!-- CAMBIADO: banner -->
   <div class="banner">
-    <div class="banner-contenido">
-      <div class="retrato"> <!-- CAMBIADO -->
-        <i class="forma1"></i><i class="forma2"></i>
-        <img src="assets/profile.jpg" alt="Portrait of Samuel Miralpeix">
-        <svg viewBox="0 0 320 400" aria-hidden="true"><path d="M-50 330L-20 470M-9 324L20 467M32 318L61 464M73 312L102 461M114 306L142 458M155 300L182 455M196 294L223 452M237 288L264 449M278 282L304 446M319 276L344 443M360 270L385 440M-50 330L360 270M-44 358L365 304M-38 386L370 338M-32 414L375 372M-26 442L380 406M-20 470L385 440"/></svg>
-      </div>
-      <div>
-        <p class="banner-nombre"><span>samuel</span><span>miralpeix</span></p>
-        <p class="profesion">Gameplay &amp; Level Designer</p>
-        <p>I design how games play and the spaces they take place in.</p>
-      </div>
-    </div>
+    <p class="nombre-grande">samuel<span class="fino">miralpeix</span></p>
+    <p class="oficio">gameplay<span class="fino">&amp;level</span>designer</p>
+    <p class="frase">I design how games play and the spaces they take place in.</p>
   </div>
-
-  <!-- NUEVO: cinta. CAMBIA el texto en las dos mitades por igual -->
-  <div class="cinta" aria-hidden="true"><div><span>gameplay design · level design · game design · gameplay design · level design · game design · gameplay design · level design · game design · gameplay design · level design · game design · </span><span>gameplay design · level design · game design · gameplay design · level design · game design · gameplay design · level design · game design · gameplay design · level design · game design · </span></div></div>
 
   <main>
     <section class="seccion" id="projects">
       <svg class="reticula der" style="top:-90px" viewBox="0 0 900 600" aria-hidden="true"><path d="M330 90L0 520M350 88L47 524M370 86L96 527M391 84L147 531M412 82L201 536M433 80L256 540M454 78L315 544M476 76L376 549M499 74L440 554M521 71L507 559M544 69L578 565M568 67L652 571M591 65L730 577M615 62L813 583M640 60L900 590M330 90L640 60M317 107L648 77M302 127L658 97M284 150L670 121M264 176L683 149M240 207L700 183M211 245L721 225M176 291L747 279M132 348L782 349M75 422L830 447M0 520L900 590"/></svg>
-      <h2>pro<span>jects</span></h2>
+      <h2>projects</h2>
       <div class="proyectos">
         <!-- CAMBIA: copia un bloque <article> por cada juego -->
         <article>
@@ -147,7 +121,7 @@
     <section class="seccion" id="contact">
       <svg class="reticula izq" style="top:-120px" viewBox="0 0 900 600" aria-hidden="true"><path d="M330 90L0 520M353 88L55 524M377 85L113 529M401 83L174 534M426 81L238 538M451 78L305 544M476 76L376 549M502 73L451 555M529 71L530 561M556 68L614 568M583 65L704 575M611 63L799 582M640 60L900 590M330 90L640 60M315 109L649 79M298 132L661 102M278 158L674 129M254 189L690 163M225 227L711 205M189 274L738 259M143 334L773 332M82 413L824 434M0 520L900 590"/></svg>
       <svg class="reticula der" style="top:0" viewBox="0 0 900 600" aria-hidden="true"><path d="M180 110L300 420M213 105L330 431M250 99L364 442M292 93L400 455M340 86L441 469M396 77L486 485M461 67L537 502M540 55L594 522M634 41L659 544M752 23L734 570M900 0L820 600M180 110L900 0M197 153L886 105M212 194L874 196M227 232L863 275M241 268L854 345M254 302L846 407M267 334L838 463M278 364L832 513M289 393L825 559M300 420L820 600"/></svg>
-      <h2>con<span>tact</span></h2>
+      <h2>contact</h2>
       <!-- CAMBIA: tu correo (será visible públicamente) -->
       <p><a href="mailto:youremail@example.com">youremail@example.com</a></p>
       <svg class="codigo" aria-hidden="true"><rect x="0" width="2" height="40"/><rect x="4" width="3" height="40"/><rect x="11" width="1" height="40"/><rect x="14" width="6" height="40"/><rect x="22" width="2" height="40"/><rect x="28" width="1" height="40"/><rect x="33" width="1" height="40"/><rect x="36" width="1" height="40"/><rect x="40" width="3" height="40"/><rect x="45" width="1" height="40"/><rect x="48" width="6" height="40"/><rect x="57" width="1" height="40"/><rect x="62" width="1" height="40"/><rect x="65" width="6" height="40"/><rect x="73" width="6" height="40"/><rect x="83" width="3" height="40"/><rect x="88" width="1" height="40"/><rect x="91" width="6" height="40"/><rect x="99" width="2" height="40"/><rect x="104" width="1" height="40"/><rect x="109" width="1" height="40"/><rect x="114" width="2" height="40"/><rect x="120" width="1" height="40"/><rect x="123" width="6" height="40"/><rect x="133" width="1" height="40"/><rect x="137" width="1" height="40"/><rect x="142" width="1" height="40"/><rect x="147" width="1" height="40"/><rect x="152" width="1" height="40"/><rect x="156" width="6" height="40"/><rect x="165" width="2" height="40"/><rect x="170" width="6" height="40"/><rect x="179" width="2" height="40"/><rect x="184" width="1" height="40"/><rect x="187" width="1" height="40"/><rect x="190" width="6" height="40"/><rect x="199" width="6" height="40"/><rect x="208" width="2" height="40"/><rect x="214" width="3" height="40"/><rect x="220" width="6" height="40"/><rect x="228" width="1" height="40"/><rect x="233" width="3" height="40"/></svg>
